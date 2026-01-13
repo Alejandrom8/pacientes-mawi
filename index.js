@@ -21,9 +21,15 @@ export default class Patient {
   secondsToTime(seconds) {
     const hh = Math.floor(seconds / 3600);
     const mm = Math.floor((seconds % 3600) / 60);
-    const ss = Number((seconds % 60).toFixed(3));
 
-    return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+    const rawSeconds = seconds % 60;
+    const ss = rawSeconds.toFixed(4); // mantiene los 4 decimales
+
+    // Asegura 2 dígitos antes del punto
+    const [intPart, decimalPart] = ss.split('.');
+    const formattedSeconds = `${intPart.padStart(2, '0')}.${decimalPart}`;
+
+    return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${formattedSeconds}`;
   }
 
   transformData(data) {
